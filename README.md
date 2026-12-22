@@ -126,4 +126,3 @@ Program dibuat tanpa menggunakan:
 
 Struktur data dan algoritma dibuat secara manual
 menggunakan Python OOP dan Node.
-

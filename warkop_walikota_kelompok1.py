@@ -25,27 +25,27 @@
 # Penanggung jawab: Moh. Ridwan
 # =========================
 
-class RidwanMenuNode:
-    def __init__(self, ridwan_kode, ridwan_nama, ridwan_kategori,
-                 ridwan_harga, ridwan_stok):
-        self.kode = ridwan_kode
-        self.nama = ridwan_nama
-        self.kategori = ridwan_kategori
-        self.harga = ridwan_harga
-        self.stok = ridwan_stok
+class MohRidwanMenuNode:
+    def __init__(self, moh_ridwan_kode, moh_ridwan_nama, moh_ridwan_kategori,
+                 moh_ridwan_harga, moh_ridwan_stok):
+        self.kode = moh_ridwan_kode
+        self.nama = moh_ridwan_nama
+        self.kategori = moh_ridwan_kategori
+        self.harga = moh_ridwan_harga
+        self.stok = moh_ridwan_stok
         self.next = None
 
 
-class RidwanMenuLinkedList:
+class MohRidwanMenuLinkedList:
     def __init__(self):
         self.head = None
         self.tail = None
 
-    def ridwan_tambah_menu(self, ridwan_kode, ridwan_nama,
-                           ridwan_kategori, ridwan_harga, ridwan_stok):
-        node_baru = RidwanMenuNode(
-            ridwan_kode, ridwan_nama, ridwan_kategori,
-            ridwan_harga, ridwan_stok
+    def moh_ridwan_tambah_menu(self, moh_ridwan_kode, moh_ridwan_nama,
+                           moh_ridwan_kategori, moh_ridwan_harga, moh_ridwan_stok):
+        node_baru = MohRidwanMenuNode(
+            moh_ridwan_kode, moh_ridwan_nama, moh_ridwan_kategori,
+            moh_ridwan_harga, moh_ridwan_stok
         )
 
         if self.head is None:
@@ -55,15 +55,15 @@ class RidwanMenuLinkedList:
             self.tail.next = node_baru
             self.tail = node_baru
 
-    def ridwan_cari_menu(self, ridwan_kode):
+    def moh_ridwan_cari_menu(self, moh_ridwan_kode):
         bantu = self.head
         while bantu is not None:
-            if bantu.kode == ridwan_kode:
+            if bantu.kode == moh_ridwan_kode:
                 return bantu
             bantu = bantu.next
         return None
 
-    def ridwan_tampilkan_menu(self):
+    def moh_ridwan_tampilkan_menu(self):
         print("\n================ KATALOG MENU ================")
         print("{:<8} {:<28} {:<12} {:>12} {:>8}".format(
             "KODE", "NAMA MENU", "KATEGORI", "HARGA", "STOK"
@@ -83,29 +83,29 @@ class RidwanMenuLinkedList:
             bantu = bantu.next
         print("-" * 75)
 
-    def ridwan_kurangi_stok(self, ridwan_kode, ridwan_jumlah):
-        menu = self.ridwan_cari_menu(ridwan_kode)
+    def moh_ridwan_kurangi_stok(self, moh_ridwan_kode, moh_ridwan_jumlah):
+        menu = self.moh_ridwan_cari_menu(moh_ridwan_kode)
 
         if menu is None:
             return False, "Menu tidak ditemukan."
-        if ridwan_jumlah <= 0:
+        if moh_ridwan_jumlah <= 0:
             return False, "Jumlah harus lebih dari nol."
-        if menu.stok < ridwan_jumlah:
+        if menu.stok < moh_ridwan_jumlah:
             return False, "Stok tidak mencukupi."
 
-        menu.stok -= ridwan_jumlah
+        menu.stok -= moh_ridwan_jumlah
         if menu.stok == 0:
-            self.ridwan_hapus_menu_habis(ridwan_kode)
+            self.moh_ridwan_hapus_menu_habis(moh_ridwan_kode)
 
         return True, "Stok berhasil diperbarui."
 
-    def ridwan_hapus_menu_habis(self, ridwan_kode):
+    def moh_ridwan_hapus_menu_habis(self, moh_ridwan_kode):
         # Menghapus node dengan stok 0 dari Singly Linked List.
         sebelumnya = None
         sekarang = self.head
 
         while sekarang is not None:
-            if sekarang.kode == ridwan_kode and sekarang.stok == 0:
+            if sekarang.kode == moh_ridwan_kode and sekarang.stok == 0:
                 if sebelumnya is None:
                     self.head = sekarang.next
                 else:
@@ -122,20 +122,20 @@ class RidwanMenuLinkedList:
 
         return False
 
-    def ridwan_pulihkan_menu(self, ridwan_kode, ridwan_nama,
-                             ridwan_kategori, ridwan_harga, ridwan_jumlah):
+    def moh_ridwan_pulihkan_menu(self, moh_ridwan_kode, moh_ridwan_nama,
+                             moh_ridwan_kategori, moh_ridwan_harga, moh_ridwan_jumlah):
         # Dipakai ketika kasir melakukan Undo.
-        menu = self.ridwan_cari_menu(ridwan_kode)
+        menu = self.moh_ridwan_cari_menu(moh_ridwan_kode)
 
         if menu is None:
-            self.ridwan_tambah_menu(
-                ridwan_kode, ridwan_nama, ridwan_kategori,
-                ridwan_harga, ridwan_jumlah
+            self.moh_ridwan_tambah_menu(
+                moh_ridwan_kode, moh_ridwan_nama, moh_ridwan_kategori,
+                moh_ridwan_harga, moh_ridwan_jumlah
             )
         else:
-            menu.stok += ridwan_jumlah
+            menu.stok += moh_ridwan_jumlah
 
-    def ridwan_jumlah_node(self):
+    def moh_ridwan_jumlah_node(self):
         jumlah = 0
         bantu = self.head
         while bantu is not None:
@@ -149,38 +149,38 @@ class RidwanMenuLinkedList:
 # Penanggung jawab: Nazila Fadliyah
 # =========================
 
-class NazilaCartNode:
-    def __init__(self, nazila_kode, nazila_nama, nazila_kategori,
-                 nazila_harga, nazila_jumlah):
-        self.kode = nazila_kode
-        self.nama = nazila_nama
-        self.kategori = nazila_kategori
-        self.harga = nazila_harga
-        self.jumlah = nazila_jumlah
-        self.subtotal = nazila_harga * nazila_jumlah
+class NazilaFadliyahCartNode:
+    def __init__(self, nazila_fadliyah_kode, nazila_fadliyah_nama, nazila_fadliyah_kategori,
+                 nazila_fadliyah_harga, nazila_fadliyah_jumlah):
+        self.kode = nazila_fadliyah_kode
+        self.nama = nazila_fadliyah_nama
+        self.kategori = nazila_fadliyah_kategori
+        self.harga = nazila_fadliyah_harga
+        self.jumlah = nazila_fadliyah_jumlah
+        self.subtotal = nazila_fadliyah_harga * nazila_fadliyah_jumlah
         self.next = None
 
 
-class NazilaUndoNode:
-    def __init__(self, nazila_kode, nazila_nama, nazila_kategori,
-                 nazila_harga, nazila_jumlah):
-        self.kode = nazila_kode
-        self.nama = nazila_nama
-        self.kategori = nazila_kategori
-        self.harga = nazila_harga
-        self.jumlah = nazila_jumlah
+class NazilaFadliyahUndoNode:
+    def __init__(self, nazila_fadliyah_kode, nazila_fadliyah_nama, nazila_fadliyah_kategori,
+                 nazila_fadliyah_harga, nazila_fadliyah_jumlah):
+        self.kode = nazila_fadliyah_kode
+        self.nama = nazila_fadliyah_nama
+        self.kategori = nazila_fadliyah_kategori
+        self.harga = nazila_fadliyah_harga
+        self.jumlah = nazila_fadliyah_jumlah
         self.next = None
 
 
-class NazilaStack:
+class NazilaFadliyahStack:
     def __init__(self):
         self.top = None
 
-    def nazila_push(self, nazila_node):
-        nazila_node.next = self.top
-        self.top = nazila_node
+    def nazila_fadliyah_push(self, nazila_fadliyah_node):
+        nazila_fadliyah_node.next = self.top
+        self.top = nazila_fadliyah_node
 
-    def nazila_pop(self):
+    def nazila_fadliyah_pop(self):
         if self.top is None:
             return None
 
@@ -189,25 +189,25 @@ class NazilaStack:
         node_diambil.next = None
         return node_diambil
 
-    def nazila_kosong(self):
+    def nazila_fadliyah_kosong(self):
         return self.top is None
 
-    def nazila_bersihkan(self):
+    def nazila_fadliyah_bersihkan(self):
         while self.top is not None:
-            self.nazila_pop()
+            self.nazila_fadliyah_pop()
 
 
-class NazilaCart:
+class NazilaFadliyahCart:
     def __init__(self):
         self.head = None
         self.tail = None
         self.total = 0
         self.total_porsi = 0
 
-    def nazila_tambah_item(self, nazila_menu, nazila_jumlah, nazila_stack):
-        node_baru = NazilaCartNode(
-            nazila_menu.kode, nazila_menu.nama, nazila_menu.kategori,
-            nazila_menu.harga, nazila_jumlah
+    def nazila_fadliyah_tambah_item(self, nazila_fadliyah_menu, nazila_fadliyah_jumlah, nazila_fadliyah_stack):
+        node_baru = NazilaFadliyahCartNode(
+            nazila_fadliyah_menu.kode, nazila_fadliyah_menu.nama, nazila_fadliyah_menu.kategori,
+            nazila_fadliyah_menu.harga, nazila_fadliyah_jumlah
         )
 
         if self.head is None:
@@ -218,16 +218,16 @@ class NazilaCart:
             self.tail = node_baru
 
         self.total += node_baru.subtotal
-        self.total_porsi += nazila_jumlah
+        self.total_porsi += nazila_fadliyah_jumlah
 
         # Simpan salinan data item ke Stack agar dapat di-Undo.
-        aksi_undo = NazilaUndoNode(
-            nazila_menu.kode, nazila_menu.nama, nazila_menu.kategori,
-            nazila_menu.harga, nazila_jumlah
+        aksi_undo = NazilaFadliyahUndoNode(
+            nazila_fadliyah_menu.kode, nazila_fadliyah_menu.nama, nazila_fadliyah_menu.kategori,
+            nazila_fadliyah_menu.harga, nazila_fadliyah_jumlah
         )
-        nazila_stack.nazila_push(aksi_undo)
+        nazila_fadliyah_stack.nazila_fadliyah_push(aksi_undo)
 
-    def nazila_hapus_item_terakhir(self):
+    def nazila_fadliyah_hapus_item_terakhir(self):
         if self.head is None:
             return None
 
@@ -248,7 +248,7 @@ class NazilaCart:
         self.total_porsi -= node_hapus.jumlah
         return node_hapus
 
-    def nazila_tampilkan_keranjang(self):
+    def nazila_fadliyah_tampilkan_keranjang(self):
         print("\n================ KERANJANG ================")
         bantu = self.head
 
@@ -266,7 +266,7 @@ class NazilaCart:
         print("Total porsi : {}".format(self.total_porsi))
         print("Total bayar : Rp{:,}".format(self.total))
 
-    def nazila_kosongkan(self):
+    def nazila_fadliyah_kosongkan(self):
         self.head = None
         self.tail = None
         self.total = 0
@@ -279,35 +279,35 @@ class NazilaCart:
 # Penanggung jawab: Andika Heru Prasetyo
 # =========================
 
-class AndikaOrderNode:
-    def __init__(self, andika_nomor, andika_pelanggan,
-                 andika_detail, andika_total, andika_porsi,
-                 andika_prioritas):
-        self.nomor = andika_nomor
-        self.pelanggan = andika_pelanggan
-        self.detail = andika_detail
-        self.total = andika_total
-        self.porsi = andika_porsi
-        self.prioritas = andika_prioritas
+class AndikaHeruPrasetyoOrderNode:
+    def __init__(self, andika_heru_prasetyo_nomor, andika_heru_prasetyo_pelanggan,
+                 andika_heru_prasetyo_detail, andika_heru_prasetyo_total, andika_heru_prasetyo_porsi,
+                 andika_heru_prasetyo_prioritas):
+        self.nomor = andika_heru_prasetyo_nomor
+        self.pelanggan = andika_heru_prasetyo_pelanggan
+        self.detail = andika_heru_prasetyo_detail
+        self.total = andika_heru_prasetyo_total
+        self.porsi = andika_heru_prasetyo_porsi
+        self.prioritas = andika_heru_prasetyo_prioritas
         self.next = None
 
 
-class AndikaPriorityQueue:
+class AndikaHeruPrasetyoPriorityQueue:
     def __init__(self):
         self.head = None
         self.tail = None
 
-    def andika_enqueue(self, andika_node):
+    def andika_heru_prasetyo_enqueue(self, andika_heru_prasetyo_node):
         # Pesanan >= 4 porsi masuk ke depan.
         if self.head is None:
-            self.head = andika_node
-            self.tail = andika_node
+            self.head = andika_heru_prasetyo_node
+            self.tail = andika_heru_prasetyo_node
             return
 
-        if andika_node.prioritas:
+        if andika_heru_prasetyo_node.prioritas:
             if not self.head.prioritas:
-                andika_node.next = self.head
-                self.head = andika_node
+                andika_heru_prasetyo_node.next = self.head
+                self.head = andika_heru_prasetyo_node
                 return
 
             # Sisipkan setelah kelompok prioritas yang sudah ada.
@@ -315,16 +315,16 @@ class AndikaPriorityQueue:
             while bantu.next is not None and bantu.next.prioritas:
                 bantu = bantu.next
 
-            andika_node.next = bantu.next
-            bantu.next = andika_node
+            andika_heru_prasetyo_node.next = bantu.next
+            bantu.next = andika_heru_prasetyo_node
 
-            if andika_node.next is None:
-                self.tail = andika_node
+            if andika_heru_prasetyo_node.next is None:
+                self.tail = andika_heru_prasetyo_node
         else:
-            self.tail.next = andika_node
-            self.tail = andika_node
+            self.tail.next = andika_heru_prasetyo_node
+            self.tail = andika_heru_prasetyo_node
 
-    def andika_dequeue(self):
+    def andika_heru_prasetyo_dequeue(self):
         if self.head is None:
             return None
 
@@ -337,10 +337,10 @@ class AndikaPriorityQueue:
         node_diambil.next = None
         return node_diambil
 
-    def andika_peek(self):
+    def andika_heru_prasetyo_peek(self):
         return self.head
 
-    def andika_tampilkan_antrean(self):
+    def andika_heru_prasetyo_tampilkan_antrean(self):
         print("\n================ ANTREAN DAPUR ================")
         bantu = self.head
 
@@ -357,33 +357,33 @@ class AndikaPriorityQueue:
             bantu = bantu.next
 
 
-class AndikaReceiptNode:
-    def __init__(self, andika_nomor, andika_pelanggan,
-                 andika_detail, andika_total, andika_porsi):
-        self.nomor = andika_nomor
-        self.pelanggan = andika_pelanggan
-        self.detail = andika_detail
-        self.total = andika_total
-        self.porsi = andika_porsi
+class AndikaHeruPrasetyoReceiptNode:
+    def __init__(self, andika_heru_prasetyo_nomor, andika_heru_prasetyo_pelanggan,
+                 andika_heru_prasetyo_detail, andika_heru_prasetyo_total, andika_heru_prasetyo_porsi):
+        self.nomor = andika_heru_prasetyo_nomor
+        self.pelanggan = andika_heru_prasetyo_pelanggan
+        self.detail = andika_heru_prasetyo_detail
+        self.total = andika_heru_prasetyo_total
+        self.porsi = andika_heru_prasetyo_porsi
         self.prev = None
         self.next = None
 
 
-class AndikaReceiptHistory:
+class AndikaHeruPrasetyoReceiptHistory:
     def __init__(self):
         self.head = None
         self.tail = None
 
-    def andika_tambah_struk(self, andika_node):
+    def andika_heru_prasetyo_tambah_struk(self, andika_heru_prasetyo_node):
         if self.head is None:
-            self.head = andika_node
-            self.tail = andika_node
+            self.head = andika_heru_prasetyo_node
+            self.tail = andika_heru_prasetyo_node
         else:
-            andika_node.prev = self.tail
-            self.tail.next = andika_node
-            self.tail = andika_node
+            andika_heru_prasetyo_node.prev = self.tail
+            self.tail.next = andika_heru_prasetyo_node
+            self.tail = andika_heru_prasetyo_node
 
-    def andika_tampilkan_maju(self):
+    def andika_heru_prasetyo_tampilkan_maju(self):
         print("\n========== RIWAYAT STRUK (MAJU) ==========")
         bantu = self.head
 
@@ -397,7 +397,7 @@ class AndikaReceiptHistory:
             ))
             bantu = bantu.next
 
-    def andika_tampilkan_mundur(self):
+    def andika_heru_prasetyo_tampilkan_mundur(self):
         print("\n========== RIWAYAT STRUK (MUNDUR) ==========")
         bantu = self.tail
 
@@ -417,24 +417,24 @@ class AndikaReceiptHistory:
 # Penanggung jawab: Nur Filani
 # =========================
 
-class NurSalesNode:
-    def __init__(self, nur_nomor, nur_pelanggan, nur_total, nur_porsi):
-        self.nomor = nur_nomor
-        self.pelanggan = nur_pelanggan
-        self.total = nur_total
-        self.porsi = nur_porsi
+class NurFilaniSalesNode:
+    def __init__(self, nur_filani_nomor, nur_filani_pelanggan, nur_filani_total, nur_filani_porsi):
+        self.nomor = nur_filani_nomor
+        self.pelanggan = nur_filani_pelanggan
+        self.total = nur_filani_total
+        self.porsi = nur_filani_porsi
         self.next = None
 
 
-class NurSalesList:
+class NurFilaniSalesList:
     def __init__(self):
         self.head = None
         self.tail = None
 
-    def nur_tambah_transaksi(self, nur_nomor, nur_pelanggan,
-                             nur_total, nur_porsi):
-        node_baru = NurSalesNode(
-            nur_nomor, nur_pelanggan, nur_total, nur_porsi
+    def nur_filani_tambah_transaksi(self, nur_filani_nomor, nur_filani_pelanggan,
+                             nur_filani_total, nur_filani_porsi):
+        node_baru = NurFilaniSalesNode(
+            nur_filani_nomor, nur_filani_pelanggan, nur_filani_total, nur_filani_porsi
         )
 
         if self.head is None:
@@ -445,16 +445,16 @@ class NurSalesList:
             self.tail = node_baru
 
 
-class NurBubbleSort:
-    def nur_urut_menu_termurah(self, nur_menu):
+class NurFilaniBubbleSort:
+    def nur_filani_urut_menu_termurah(self, nur_filani_menu):
         # Bubble Sort manual: harga terkecil ke terbesar.
-        if nur_menu.head is None:
+        if nur_filani_menu.head is None:
             return
 
         berubah = True
         while berubah:
             berubah = False
-            sekarang = nur_menu.head
+            sekarang = nur_filani_menu.head
 
             while sekarang is not None and sekarang.next is not None:
                 berikutnya = sekarang.next
@@ -480,15 +480,15 @@ class NurBubbleSort:
 
                 sekarang = sekarang.next
 
-    def nur_urut_omzet_terbesar(self, nur_transaksi):
+    def nur_filani_urut_omzet_terbesar(self, nur_filani_transaksi):
         # Bubble Sort manual: omzet terbesar ke terkecil.
-        if nur_transaksi.head is None:
+        if nur_filani_transaksi.head is None:
             return
 
         berubah = True
         while berubah:
             berubah = False
-            sekarang = nur_transaksi.head
+            sekarang = nur_filani_transaksi.head
 
             while sekarang is not None and sekarang.next is not None:
                 berikutnya = sekarang.next
@@ -511,9 +511,9 @@ class NurBubbleSort:
 
                 sekarang = sekarang.next
 
-    def nur_tampilkan_laporan(self, nur_transaksi):
+    def nur_filani_tampilkan_laporan(self, nur_filani_transaksi):
         print("\n========== LAPORAN OMZET TERBESAR ==========")
-        bantu = nur_transaksi.head
+        bantu = nur_filani_transaksi.head
 
         if bantu is None:
             print("Belum ada transaksi.")
@@ -528,8 +528,8 @@ class NurBubbleSort:
             peringkat += 1
             bantu = bantu.next
 
-    def nur_simpan_file(self, nur_transaksi, nur_total_omzet,
-                        nur_jumlah_transaksi):
+    def nur_filani_simpan_file(self, nur_filani_transaksi, nur_filani_total_omzet,
+                        nur_filani_jumlah_transaksi):
         # File I/O menggunakan open bawaan Python, tanpa import.
         file_laporan = open(
             "laporan_warkop_walikota.txt", "w", encoding="utf-8"
@@ -539,15 +539,15 @@ class NurBubbleSort:
         file_laporan.write("       LAPORAN WARKOP WALIKOTA\n")
         file_laporan.write("============================================\n")
         file_laporan.write("Jumlah transaksi : {}\n".format(
-            nur_jumlah_transaksi
+            nur_filani_jumlah_transaksi
         ))
         file_laporan.write("Total omzet      : Rp{:,}\n\n".format(
-            nur_total_omzet
+            nur_filani_total_omzet
         ))
         file_laporan.write("URUTAN OMZET TERBESAR\n")
         file_laporan.write("--------------------------------------------\n")
 
-        bantu = nur_transaksi.head
+        bantu = nur_filani_transaksi.head
         peringkat = 1
 
         while bantu is not None:
@@ -570,39 +570,39 @@ class NurBubbleSort:
 # PROGRAM UTAMA / INTEGRASI
 # =========================
 
-class RidwanWarkopApp:
+class MohRidwanWarkopApp:
     def __init__(self):
-        self.menu = RidwanMenuLinkedList()
-        self.stack_undo = NazilaStack()
-        self.antrean = AndikaPriorityQueue()
-        self.riwayat = AndikaReceiptHistory()
-        self.transaksi = NurSalesList()
-        self.sorting = NurBubbleSort()
+        self.menu = MohRidwanMenuLinkedList()
+        self.stack_undo = NazilaFadliyahStack()
+        self.antrean = AndikaHeruPrasetyoPriorityQueue()
+        self.riwayat = AndikaHeruPrasetyoReceiptHistory()
+        self.transaksi = NurFilaniSalesList()
+        self.sorting = NurFilaniBubbleSort()
         self.nomor_pesanan = 1
         self.total_omzet = 0
         self.jumlah_transaksi = 0
 
-        self.ridwan_inisialisasi_menu()
+        self.moh_ridwan_inisialisasi_menu()
 
-    def ridwan_inisialisasi_menu(self):
-        self.menu.ridwan_tambah_menu(
+    def moh_ridwan_inisialisasi_menu(self):
+        self.menu.moh_ridwan_tambah_menu(
             104, "Kopi Susu Gula Aren", "Minuman", 15000, 10
         )
-        self.menu.ridwan_tambah_menu(
+        self.menu.moh_ridwan_tambah_menu(
             102, "Es Teh Tarik", "Minuman", 12000, 8
         )
-        self.menu.ridwan_tambah_menu(
+        self.menu.moh_ridwan_tambah_menu(
             107, "Pisang Epe Cokelat Keju", "Makanan", 18000, 5
         )
-        self.menu.ridwan_tambah_menu(
+        self.menu.moh_ridwan_tambah_menu(
             101, "Jalangkote (isi 3)", "Makanan", 10000, 12
         )
 
-    def ridwan_tambah_pesanan(self):
-        keranjang = NazilaCart()
+    def moh_ridwan_tambah_pesanan(self):
+        keranjang = NazilaFadliyahCart()
 
         while True:
-            self.menu.ridwan_tampilkan_menu()
+            self.menu.moh_ridwan_tampilkan_menu()
             print("Ketik 0 pada kode menu untuk selesai memilih.")
             kode_input = input("Masukkan kode menu: ").strip()
 
@@ -614,7 +614,7 @@ class RidwanWarkopApp:
                 continue
 
             kode = int(kode_input)
-            menu_dipilih = self.menu.ridwan_cari_menu(kode)
+            menu_dipilih = self.menu.moh_ridwan_cari_menu(kode)
 
             if menu_dipilih is None:
                 print("Menu tidak ditemukan atau stoknya habis.")
@@ -637,61 +637,61 @@ class RidwanWarkopApp:
             kategori_menu = menu_dipilih.kategori
             harga_menu = menu_dipilih.harga
 
-            berhasil, pesan = self.menu.ridwan_kurangi_stok(kode, jumlah)
+            berhasil, pesan = self.menu.moh_ridwan_kurangi_stok(kode, jumlah)
             if berhasil:
-                keranjang.nazila_tambah_item(
+                keranjang.nazila_fadliyah_tambah_item(
                     menu_dipilih if menu_dipilih is not None else
-                    RidwanMenuNode(kode_menu, nama_menu, kategori_menu,
+                    MohRidwanMenuNode(kode_menu, nama_menu, kategori_menu,
                                    harga_menu, 0),
                     jumlah, self.stack_undo
                 )
                 print(pesan)
-                if self.menu.ridwan_cari_menu(kode) is None:
+                if self.menu.moh_ridwan_cari_menu(kode) is None:
                     print("Stok menu habis: node otomatis dihapus dari Linked List.")
             else:
                 print(pesan)
 
-            keranjang.nazila_tampilkan_keranjang()
+            keranjang.nazila_fadliyah_tampilkan_keranjang()
 
             pilihan = input("Undo item terakhir? (y/t): ").strip().lower()
             if pilihan == "y":
-                self.ridwan_undo_item(keranjang)
+                self.moh_ridwan_undo_item(keranjang)
 
         if keranjang.head is None:
             print("Tidak ada pesanan yang disimpan.")
             return
 
-        keranjang.nazila_tampilkan_keranjang()
+        keranjang.nazila_fadliyah_tampilkan_keranjang()
         konfirmasi = input("Konfirmasi pembayaran? (y/t): ").strip().lower()
 
         if konfirmasi != "y":
             print("Pesanan dibatalkan. Mengembalikan stok...")
-            while not self.stack_undo.nazila_kosong():
-                aksi = self.stack_undo.nazila_pop()
-                self.menu.ridwan_pulihkan_menu(
+            while not self.stack_undo.nazila_fadliyah_kosong():
+                aksi = self.stack_undo.nazila_fadliyah_pop()
+                self.menu.moh_ridwan_pulihkan_menu(
                     aksi.kode, aksi.nama, aksi.kategori,
                     aksi.harga, aksi.jumlah
                 )
-            keranjang.nazila_kosongkan()
+            keranjang.nazila_fadliyah_kosongkan()
             return
 
         pelanggan = input("Nama pelanggan: ").strip()
         if pelanggan == "":
             pelanggan = "Pelanggan Umum"
 
-        self.ridwan_proses_checkout(keranjang, pelanggan)
+        self.moh_ridwan_proses_checkout(keranjang, pelanggan)
 
-    def ridwan_undo_item(self, keranjang):
-        aksi = self.stack_undo.nazila_pop()
+    def moh_ridwan_undo_item(self, keranjang):
+        aksi = self.stack_undo.nazila_fadliyah_pop()
 
         if aksi is None:
             print("Tidak ada item yang dapat di-Undo.")
             return
 
-        item_dihapus = keranjang.nazila_hapus_item_terakhir()
+        item_dihapus = keranjang.nazila_fadliyah_hapus_item_terakhir()
 
         if item_dihapus is not None:
-            self.menu.ridwan_pulihkan_menu(
+            self.menu.moh_ridwan_pulihkan_menu(
                 aksi.kode, aksi.nama, aksi.kategori,
                 aksi.harga, aksi.jumlah
             )
@@ -699,7 +699,7 @@ class RidwanWarkopApp:
                 aksi.nama, aksi.jumlah
             ))
 
-    def ridwan_buat_detail_struk(self, keranjang):
+    def moh_ridwan_buat_detail_struk(self, keranjang):
         detail = ""
         bantu = keranjang.head
 
@@ -711,24 +711,24 @@ class RidwanWarkopApp:
 
         return detail
 
-    def ridwan_proses_checkout(self, keranjang, pelanggan):
+    def moh_ridwan_proses_checkout(self, keranjang, pelanggan):
         nomor = self.nomor_pesanan
-        detail = self.ridwan_buat_detail_struk(keranjang)
+        detail = self.moh_ridwan_buat_detail_struk(keranjang)
         total = keranjang.total
         porsi = keranjang.total_porsi
         prioritas = porsi >= 4
 
-        node_antrean = AndikaOrderNode(
+        node_antrean = AndikaHeruPrasetyoOrderNode(
             nomor, pelanggan, detail, total, porsi, prioritas
         )
-        self.antrean.andika_enqueue(node_antrean)
+        self.antrean.andika_heru_prasetyo_enqueue(node_antrean)
 
-        node_struk = AndikaReceiptNode(
+        node_struk = AndikaHeruPrasetyoReceiptNode(
             nomor, pelanggan, detail, total, porsi
         )
-        self.riwayat.andika_tambah_struk(node_struk)
+        self.riwayat.andika_heru_prasetyo_tambah_struk(node_struk)
 
-        self.transaksi.nur_tambah_transaksi(
+        self.transaksi.nur_filani_tambah_transaksi(
             nomor, pelanggan, total, porsi
         )
 
@@ -750,15 +750,15 @@ class RidwanWarkopApp:
             print("Pesanan masuk antrean normal.")
 
         self.nomor_pesanan += 1
-        keranjang.nazila_kosongkan()
-        self.stack_undo.nazila_bersihkan()
+        keranjang.nazila_fadliyah_kosongkan()
+        self.stack_undo.nazila_fadliyah_bersihkan()
 
-    def ridwan_proses_antrean_dapur(self):
-        self.antrean.andika_tampilkan_antrean()
+    def moh_ridwan_proses_antrean_dapur(self):
+        self.antrean.andika_heru_prasetyo_tampilkan_antrean()
         pilihan = input("\nProses pesanan berikutnya? (y/t): ").strip().lower()
 
         if pilihan == "y":
-            pesanan = self.antrean.andika_dequeue()
+            pesanan = self.antrean.andika_heru_prasetyo_dequeue()
             if pesanan is None:
                 print("Tidak ada pesanan di antrean.")
             else:
@@ -768,37 +768,37 @@ class RidwanWarkopApp:
                 print("Detail:", pesanan.detail)
                 print("Pesanan selesai diproses.")
 
-    def ridwan_tampilkan_riwayat(self):
+    def moh_ridwan_tampilkan_riwayat(self):
         print("\n1. Lihat riwayat dari awal ke akhir")
         print("2. Lihat riwayat dari akhir ke awal")
         pilihan = input("Pilih: ").strip()
 
         if pilihan == "1":
-            self.riwayat.andika_tampilkan_maju()
+            self.riwayat.andika_heru_prasetyo_tampilkan_maju()
         elif pilihan == "2":
-            self.riwayat.andika_tampilkan_mundur()
+            self.riwayat.andika_heru_prasetyo_tampilkan_mundur()
         else:
             print("Pilihan tidak valid.")
 
-    def ridwan_tutup_kasir(self):
+    def moh_ridwan_tutup_kasir(self):
         print("\n========== TUTUP KASIR ==========")
         print("Jumlah transaksi : {}".format(self.jumlah_transaksi))
         print("Total omzet      : Rp{:,}".format(self.total_omzet))
 
         # Bubble Sort menu termurah ke termahal.
-        self.sorting.nur_urut_menu_termurah(self.menu)
+        self.sorting.nur_filani_urut_menu_termurah(self.menu)
         print("\nKatalog setelah Bubble Sort (harga termurah):")
-        self.menu.ridwan_tampilkan_menu()
+        self.menu.moh_ridwan_tampilkan_menu()
 
         # Bubble Sort transaksi omzet terbesar ke terkecil.
-        self.sorting.nur_urut_omzet_terbesar(self.transaksi)
-        self.sorting.nur_tampilkan_laporan(self.transaksi)
+        self.sorting.nur_filani_urut_omzet_terbesar(self.transaksi)
+        self.sorting.nur_filani_tampilkan_laporan(self.transaksi)
 
-        self.sorting.nur_simpan_file(
+        self.sorting.nur_filani_simpan_file(
             self.transaksi, self.total_omzet, self.jumlah_transaksi
         )
 
-    def ridwan_menu_utama(self):
+    def moh_ridwan_menu_utama(self):
         while True:
             print("\n")
             print("=" * 52)
@@ -817,17 +817,17 @@ class RidwanWarkopApp:
             pilihan = input("Pilih menu: ").strip()
 
             if pilihan == "1":
-                self.menu.ridwan_tampilkan_menu()
+                self.menu.moh_ridwan_tampilkan_menu()
             elif pilihan == "2":
-                self.ridwan_tambah_pesanan()
+                self.moh_ridwan_tambah_pesanan()
             elif pilihan == "3":
-                self.antrean.andika_tampilkan_antrean()
+                self.antrean.andika_heru_prasetyo_tampilkan_antrean()
             elif pilihan == "4":
-                self.ridwan_proses_antrean_dapur()
+                self.moh_ridwan_proses_antrean_dapur()
             elif pilihan == "5":
-                self.ridwan_tampilkan_riwayat()
+                self.moh_ridwan_tampilkan_riwayat()
             elif pilihan == "6":
-                self.ridwan_tutup_kasir()
+                self.moh_ridwan_tutup_kasir()
             elif pilihan == "0":
                 print("Terima kasih telah menggunakan Warkop Walikota.")
                 break
@@ -837,5 +837,5 @@ class RidwanWarkopApp:
 
 # Menjalankan aplikasi.
 # Tidak memerlukan import atau fungsi main tambahan.
-aplikasi_warkop = RidwanWarkopApp()
-aplikasi_warkop.ridwan_menu_utama()
+aplikasi_warkop = MohRidwanWarkopApp()
+aplikasi_warkop.moh_ridwan_menu_utama()
