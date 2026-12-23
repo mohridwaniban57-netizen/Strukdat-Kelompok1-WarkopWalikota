@@ -82,3 +82,531 @@ class MohRidwanMenuLinkedList:
             ))
             bantu = bantu.next
         print("-" * 75)
+
+    def moh_ridwan_kurangi_stok(self, moh_ridwan_kode, moh_ridwan_jumlah):
+        menu = self.moh_ridwan_cari_menu(moh_ridwan_kode)
+ 
+        if menu is None:
+            return False, "Menu tidak ditemukan."
+        if moh_ridwan_jumlah <= 0:
+            return False, "Jumlah harus lebih dari nol."
+        if menu.stok < moh_ridwan_jumlah:
+            return False, "Stok tidak mencukupi."
+ 
+        menu.stok -= moh_ridwan_jumlah
+        if menu.stok == 0:
+            self.moh_ridwan_hapus_menu_habis(moh_ridwan_kode)
+ 
+        return True, "Stok berhasil diperbarui."
+ 
+    def moh_ridwan_hapus_menu_habis(self, moh_ridwan_kode):
+        # Menghapus node dengan stok 0 dari Singly Linked List.
+        sebelumnya = None
+        sekarang = self.head
+ 
+        while sekarang is not None:
+            if sekarang.kode == moh_ridwan_kode and sekarang.stok == 0:
+                if sebelumnya is None:
+                    self.head = sekarang.next
+                else:
+                    sebelumnya.next = sekarang.next
+ 
+                if sekarang == self.tail:
+                    self.tail = sebelumnya
+ 
+                sekarang.next = None
+                return True
+ 
+            sebelumnya = sekarang
+            sekarang = sekarang.next
+ 
+        return False
+ 
+    def moh_ridwan_pulihkan_menu(self, moh_ridwan_kode, moh_ridwan_nama,
+                             moh_ridwan_kategori, moh_ridwan_harga, moh_ridwan_jumlah):
+        # Dipakai ketika kasir melakukan Undo.
+        menu = self.moh_ridwan_cari_menu(moh_ridwan_kode)
+ 
+        if menu is None:
+            self.moh_ridwan_tambah_menu(
+                moh_ridwan_kode, moh_ridwan_nama, moh_ridwan_kategori,
+                moh_ridwan_harga, moh_ridwan_jumlah
+            )
+        else:
+            menu.stok += moh_ridwan_jumlah
+ 
+    def moh_ridwan_jumlah_node(self):
+        jumlah = 0
+        bantu = self.head
+        while bantu is not None:
+            jumlah += 1
+            bantu = bantu.next
+        return jumlah
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# =========================
+# PROGRAM UTAMA / KERANGKA AWAL
+# =========================
+ 
+class MohRidwanWarkopApp:
+    def __init__(self):
+        self.menu = MohRidwanMenuLinkedList()
+        self.moh_ridwan_inisialisasi_menu()
+ 
+    def moh_ridwan_inisialisasi_menu(self):
+        self.menu.moh_ridwan_tambah_menu(
+            104, "Kopi Susu Gula Aren", "Minuman", 15000, 10
+        )
+        self.menu.moh_ridwan_tambah_menu(
+            102, "Es Teh Tarik", "Minuman", 12000, 8
+        )
+        self.menu.moh_ridwan_tambah_menu(
+            107, "Pisang Epe Cokelat Keju", "Makanan", 18000, 5
+        )
+        self.menu.moh_ridwan_tambah_menu(
+            101, "Jalangkote (isi 3)", "Makanan", 10000, 12
+        )
+ 
+    def moh_ridwan_menu_utama(self):
+        while True:
+            print("\n" + "=" * 52)
+            print("             WARKOP WALIKOTA")
+            print("       SISTEM KASIR DAN ANTREAN DAPUR")
+            print("=" * 52)
+            print("1. Tampilkan katalog menu")
+            print("0. Keluar")
+            print("=" * 52)
+            pilihan = input("Pilih menu: ").strip()
+            if pilihan == "1":
+                self.menu.moh_ridwan_tampilkan_menu()
+            elif pilihan == "0":
+                print("Terima kasih telah menggunakan Warkop Walikota.")
+                break
+            else:
+                print("Pilihan tidak tersedia.")
+ 
+ 
+aplikasi_warkop = MohRidwanWarkopApp()
+aplikasi_warkop.moh_ridwan_menu_utama()
