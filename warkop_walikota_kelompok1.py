@@ -598,118 +598,7 @@ class NurFilaniBubbleSort:
 
 
 
-def moh_ridwan_tambah_pesanan(self):
-        keranjang = NazilaFadliyahCart()
- 
-        while True:
-            self.menu.moh_ridwan_tampilkan_menu()
-            print("Ketik 0 pada kode menu untuk selesai memilih.")
-            kode_input = input("Masukkan kode menu: ").strip()
- 
-            if kode_input == "0":
-                break
- 
-            if not kode_input.isdigit():
-                print("Kode harus berupa angka.")
-                continue
- 
-            kode = int(kode_input)
-            menu_dipilih = self.menu.moh_ridwan_cari_menu(kode)
- 
-            if menu_dipilih is None:
-                print("Menu tidak ditemukan atau stoknya habis.")
-                continue
- 
-            jumlah_input = input("Jumlah porsi: ").strip()
-            if not jumlah_input.isdigit() or int(jumlah_input) <= 0:
-                print("Jumlah harus berupa angka lebih dari nol.")
-                continue
- 
-            jumlah = int(jumlah_input)
- 
-            if menu_dipilih.stok < jumlah:
-                print("Stok tidak cukup. Stok tersedia:", menu_dipilih.stok)
-                continue
- 
-            # Simpan stok awal untuk berjaga-jaga jika proses gagal.
-            kode_menu = menu_dipilih.kode
-            nama_menu = menu_dipilih.nama
-            kategori_menu = menu_dipilih.kategori
-            harga_menu = menu_dipilih.harga
- 
-            berhasil, pesan = self.menu.moh_ridwan_kurangi_stok(kode, jumlah)
-            if berhasil:
-                keranjang.nazila_fadliyah_tambah_item(
-                    menu_dipilih if menu_dipilih is not None else
-                    MohRidwanMenuNode(kode_menu, nama_menu, kategori_menu,
-                                   harga_menu, 0),
-                    jumlah, self.stack_undo
-                )
-                print(pesan)
-                if self.menu.moh_ridwan_cari_menu(kode) is None:
-                    print("Stok menu habis: node otomatis dihapus dari Linked List.")
-            else:
-                print(pesan)
- 
-            keranjang.nazila_fadliyah_tampilkan_keranjang()
- 
-            pilihan = input("Undo item terakhir? (y/t): ").strip().lower()
-            if pilihan == "y":
-                self.moh_ridwan_undo_item(keranjang)
- 
-        if keranjang.head is None:
-            print("Tidak ada pesanan yang disimpan.")
-            return
- 
-        keranjang.nazila_fadliyah_tampilkan_keranjang()
-        konfirmasi = input("Konfirmasi pembayaran? (y/t): ").strip().lower()
- 
-        if konfirmasi != "y":
-            print("Pesanan dibatalkan. Mengembalikan stok...")
-            while not self.stack_undo.nazila_fadliyah_kosong():
-                aksi = self.stack_undo.nazila_fadliyah_pop()
-                self.menu.moh_ridwan_pulihkan_menu(
-                    aksi.kode, aksi.nama, aksi.kategori,
-                    aksi.harga, aksi.jumlah
-                )
-            keranjang.nazila_fadliyah_kosongkan()
-            return
- 
-        pelanggan = input("Nama pelanggan: ").strip()
-        if pelanggan == "":
-            pelanggan = "Pelanggan Umum"
- 
-        self.moh_ridwan_proses_checkout(keranjang, pelanggan)
- 
-    def moh_ridwan_undo_item(self, keranjang):
-        aksi = self.stack_undo.nazila_fadliyah_pop()
- 
-        if aksi is None:
-            print("Tidak ada item yang dapat di-Undo.")
-            return
- 
-        item_dihapus = keranjang.nazila_fadliyah_hapus_item_terakhir()
- 
-        if item_dihapus is not None:
-            self.menu.moh_ridwan_pulihkan_menu(
-                aksi.kode, aksi.nama, aksi.kategori,
-                aksi.harga, aksi.jumlah
-            )
-            print("Undo berhasil: {} x {} dikembalikan.".format(
-                aksi.nama, aksi.jumlah
-            ))
- 
-    def moh_ridwan_buat_detail_struk(self, keranjang):
-        detail = ""
-        bantu = keranjang.head
- 
-        while bantu is not None:
-            detail += "{} x {} = Rp{:,}; ".format(
-                bantu.nama, bantu.jumlah, bantu.subtotal
-            )
-            bantu = bantu.next
- 
-        return detail
+
 
 
 
@@ -1110,6 +999,10 @@ def moh_ridwan_tambah_pesanan(self):
 class MohRidwanWarkopApp:
     def __init__(self):
         self.menu = MohRidwanMenuLinkedList()
+        self.stack_undo = NazilaFadliyahStack()
+        self.antrean = AndikaHeruPrasetyoPriorityQueue()
+        self.riwayat = AndikaHeruPrasetyoReceiptHistory()
+        self.nomor_pesanan = 1
         self.moh_ridwan_inisialisasi_menu()
  
     def moh_ridwan_inisialisasi_menu(self):
@@ -1125,6 +1018,181 @@ class MohRidwanWarkopApp:
         self.menu.moh_ridwan_tambah_menu(
             101, "Jalangkote (isi 3)", "Makanan", 10000, 12
         )
+
+    def moh_ridwan_tambah_pesanan(self):
+        keranjang = NazilaFadliyahCart()
+
+        while True:
+            self.menu.moh_ridwan_tampilkan_menu()
+            print("Ketik 0 pada kode menu untuk selesai memilih.")
+            kode_input = input("Masukkan kode menu: ").strip()
+
+            if kode_input == "0":
+                break
+
+            if not kode_input.isdigit():
+                print("Kode harus berupa angka.")
+                continue
+
+            kode = int(kode_input)
+            menu_dipilih = self.menu.moh_ridwan_cari_menu(kode)
+
+            if menu_dipilih is None:
+                print("Menu tidak ditemukan atau stoknya habis.")
+                continue
+
+            jumlah_input = input("Jumlah porsi: ").strip()
+            if not jumlah_input.isdigit() or int(jumlah_input) <= 0:
+                print("Jumlah harus berupa angka lebih dari nol.")
+                continue
+
+            jumlah = int(jumlah_input)
+
+            if menu_dipilih.stok < jumlah:
+                print("Stok tidak cukup. Stok tersedia:", menu_dipilih.stok)
+                continue
+
+            # Simpan stok awal untuk berjaga-jaga jika proses gagal.
+            kode_menu = menu_dipilih.kode
+            nama_menu = menu_dipilih.nama
+            kategori_menu = menu_dipilih.kategori
+            harga_menu = menu_dipilih.harga
+
+            berhasil, pesan = self.menu.moh_ridwan_kurangi_stok(kode, jumlah)
+            if berhasil:
+                keranjang.nazila_fadliyah_tambah_item(
+                    menu_dipilih if menu_dipilih is not None else
+                    MohRidwanMenuNode(kode_menu, nama_menu, kategori_menu,
+                                      harga_menu, 0),
+                    jumlah, self.stack_undo
+                )
+                print(pesan)
+                if self.menu.moh_ridwan_cari_menu(kode) is None:
+                    print("Stok menu habis: node otomatis dihapus dari Linked List.")
+            else:
+                print(pesan)
+
+            keranjang.nazila_fadliyah_tampilkan_keranjang()
+
+            pilihan = input("Undo item terakhir? (y/t): ").strip().lower()
+            if pilihan == "y":
+                self.moh_ridwan_undo_item(keranjang)
+
+        if keranjang.head is None:
+            print("Tidak ada pesanan yang disimpan.")
+            return
+
+        keranjang.nazila_fadliyah_tampilkan_keranjang()
+        konfirmasi = input("Konfirmasi pembayaran? (y/t): ").strip().lower()
+
+        if konfirmasi != "y":
+            print("Pesanan dibatalkan. Mengembalikan stok...")
+            while not self.stack_undo.nazila_fadliyah_kosong():
+                aksi = self.stack_undo.nazila_fadliyah_pop()
+                self.menu.moh_ridwan_pulihkan_menu(
+                    aksi.kode, aksi.nama, aksi.kategori,
+                    aksi.harga, aksi.jumlah
+                )
+            keranjang.nazila_fadliyah_kosongkan()
+            return
+
+        pelanggan = input("Nama pelanggan: ").strip()
+        if pelanggan == "":
+            pelanggan = "Pelanggan Umum"
+
+        self.moh_ridwan_proses_checkout(keranjang, pelanggan)
+
+    def moh_ridwan_undo_item(self, keranjang):
+        aksi = self.stack_undo.nazila_fadliyah_pop()
+
+        if aksi is None:
+            print("Tidak ada item yang dapat di-Undo.")
+            return
+
+        item_dihapus = keranjang.nazila_fadliyah_hapus_item_terakhir()
+
+        if item_dihapus is not None:
+            self.menu.moh_ridwan_pulihkan_menu(
+                aksi.kode, aksi.nama, aksi.kategori,
+                aksi.harga, aksi.jumlah
+            )
+            print("Undo berhasil: {} x {} dikembalikan.".format(
+                aksi.nama, aksi.jumlah
+            ))
+
+    def moh_ridwan_buat_detail_struk(self, keranjang):
+        detail = ""
+        bantu = keranjang.head
+
+        while bantu is not None:
+            detail += "{} x {} = Rp{:,}; ".format(
+                bantu.nama, bantu.jumlah, bantu.subtotal
+            )
+            bantu = bantu.next
+
+        return detail
+
+    def moh_ridwan_proses_checkout(self, keranjang, pelanggan):
+        nomor = self.nomor_pesanan
+        detail = self.moh_ridwan_buat_detail_struk(keranjang)
+        total = keranjang.total
+        porsi = keranjang.total_porsi
+        prioritas = porsi >= 4
+
+        node_antrean = AndikaHeruPrasetyoOrderNode(
+            nomor, pelanggan, detail, total, porsi, prioritas
+        )
+        self.antrean.andika_heru_prasetyo_enqueue(node_antrean)
+
+        node_struk = AndikaHeruPrasetyoReceiptNode(
+            nomor, pelanggan, detail, total, porsi
+        )
+        self.riwayat.andika_heru_prasetyo_tambah_struk(node_struk)
+
+        print("\n================ STRUK PEMBAYARAN ================")
+        print("Nomor pesanan :", nomor)
+        print("Pelanggan     :", pelanggan)
+        print("Detail        :", detail)
+        print("Total porsi   :", porsi)
+        print("Total bayar   : Rp{:,}".format(total))
+        print("Status antrean:", "PRIORITAS" if prioritas else "NORMAL")
+        print("==================================================")
+
+        if prioritas:
+            print("Pesanan minimal 4 porsi: masuk antrean paling depan.")
+        else:
+            print("Pesanan masuk antrean normal.")
+
+        self.nomor_pesanan += 1
+        keranjang.nazila_fadliyah_kosongkan()
+        self.stack_undo.nazila_fadliyah_bersihkan()
+
+    def moh_ridwan_proses_antrean_dapur(self):
+        self.antrean.andika_heru_prasetyo_tampilkan_antrean()
+        pilihan = input("\nProses pesanan berikutnya? (y/t): ").strip().lower()
+
+        if pilihan == "y":
+            pesanan = self.antrean.andika_heru_prasetyo_dequeue()
+            if pesanan is None:
+                print("Tidak ada pesanan di antrean.")
+            else:
+                print("\nPesanan #{} milik {} sedang diproses.".format(
+                    pesanan.nomor, pesanan.pelanggan
+                ))
+                print("Detail:", pesanan.detail)
+                print("Pesanan selesai diproses.")
+
+    def moh_ridwan_tampilkan_riwayat(self):
+        print("\n1. Lihat riwayat dari awal ke akhir")
+        print("2. Lihat riwayat dari akhir ke awal")
+        pilihan = input("Pilih: ").strip()
+
+        if pilihan == "1":
+            self.riwayat.andika_heru_prasetyo_tampilkan_maju()
+        elif pilihan == "2":
+            self.riwayat.andika_heru_prasetyo_tampilkan_mundur()
+        else:
+            print("Pilihan tidak valid.")
  
     def moh_ridwan_menu_utama(self):
         while True:
@@ -1133,11 +1201,23 @@ class MohRidwanWarkopApp:
             print("       SISTEM KASIR DAN ANTREAN DAPUR")
             print("=" * 52)
             print("1. Tampilkan katalog menu")
+            print("2. Buat pesanan / transaksi")
+            print("3. Lihat antrean dapur")
+            print("4. Proses pesanan dapur")
+            print("5. Lihat riwayat struk")
             print("0. Keluar")
             print("=" * 52)
             pilihan = input("Pilih menu: ").strip()
             if pilihan == "1":
                 self.menu.moh_ridwan_tampilkan_menu()
+            elif pilihan == "2":
+                self.moh_ridwan_tambah_pesanan()
+            elif pilihan == "3":
+                self.antrean.andika_heru_prasetyo_tampilkan_antrean()
+            elif pilihan == "4":
+                self.moh_ridwan_proses_antrean_dapur()
+            elif pilihan == "5":
+                self.moh_ridwan_tampilkan_riwayat()
             elif pilihan == "0":
                 print("Terima kasih telah menggunakan Warkop Walikota.")
                 break
