@@ -273,6 +273,300 @@ class NazilaFadliyahCart:
         self.total_porsi = 0
 
 
+# =========================
+# MODUL 2 - PRIORITY QUEUE
+# MODUL 3B - DOUBLY LINKED LIST RIWAYAT STRUK
+# Penanggung jawab: Andika Heru Prasetyo
+# =========================
+
+class AndikaHeruPrasetyoOrderNode:
+    def __init__(self, andika_heru_prasetyo_nomor, andika_heru_prasetyo_pelanggan,
+                 andika_heru_prasetyo_detail, andika_heru_prasetyo_total,
+                 andika_heru_prasetyo_porsi, andika_heru_prasetyo_prioritas):
+        self.nomor = andika_heru_prasetyo_nomor
+        self.pelanggan = andika_heru_prasetyo_pelanggan
+        self.detail = andika_heru_prasetyo_detail
+        self.total = andika_heru_prasetyo_total
+        self.porsi = andika_heru_prasetyo_porsi
+        self.prioritas = andika_heru_prasetyo_prioritas
+        self.next = None
+
+
+class AndikaHeruPrasetyoPriorityQueue:
+    def __init__(self):
+        self.head = None
+        self.tail = None
+
+    def andika_heru_prasetyo_enqueue(self, andika_heru_prasetyo_node):
+        # Pesanan >= 4 porsi masuk ke depan.
+        if self.head is None:
+            self.head = andika_heru_prasetyo_node
+            self.tail = andika_heru_prasetyo_node
+            return
+
+        if andika_heru_prasetyo_node.prioritas:
+            if not self.head.prioritas:
+                andika_heru_prasetyo_node.next = self.head
+                self.head = andika_heru_prasetyo_node
+                return
+
+            # Sisipkan setelah kelompok prioritas yang sudah ada.
+            bantu = self.head
+            while bantu.next is not None and bantu.next.prioritas:
+                bantu = bantu.next
+
+            andika_heru_prasetyo_node.next = bantu.next
+            bantu.next = andika_heru_prasetyo_node
+
+            if andika_heru_prasetyo_node.next is None:
+                self.tail = andika_heru_prasetyo_node
+        else:
+            self.tail.next = andika_heru_prasetyo_node
+            self.tail = andika_heru_prasetyo_node
+
+    def andika_heru_prasetyo_dequeue(self):
+        if self.head is None:
+            return None
+
+        node_diambil = self.head
+        self.head = self.head.next
+
+        if self.head is None:
+            self.tail = None
+
+        node_diambil.next = None
+        return node_diambil
+
+    def andika_heru_prasetyo_peek(self):
+        return self.head
+
+    def andika_heru_prasetyo_tampilkan_antrean(self):
+        print("\n================ ANTREAN DAPUR ================")
+        bantu = self.head
+
+        if bantu is None:
+            print("Belum ada antrean.")
+            return
+
+        while bantu is not None:
+            status = "PRIORITAS" if bantu.prioritas else "NORMAL"
+            print("Pesanan #{} | {} | {} porsi | Rp{:,}".format(
+                bantu.nomor, bantu.pelanggan, bantu.porsi, bantu.total
+            ))
+            print("  Status: {}".format(status))
+            bantu = bantu.next
+
+
+class AndikaHeruPrasetyoReceiptNode:
+    def __init__(self, andika_heru_prasetyo_nomor, andika_heru_prasetyo_pelanggan,
+                 andika_heru_prasetyo_detail, andika_heru_prasetyo_total,
+                 andika_heru_prasetyo_porsi):
+        self.nomor = andika_heru_prasetyo_nomor
+        self.pelanggan = andika_heru_prasetyo_pelanggan
+        self.detail = andika_heru_prasetyo_detail
+        self.total = andika_heru_prasetyo_total
+        self.porsi = andika_heru_prasetyo_porsi
+        self.prev = None
+        self.next = None
+
+
+class AndikaHeruPrasetyoReceiptHistory:
+    def __init__(self):
+        self.head = None
+        self.tail = None
+
+    def andika_heru_prasetyo_tambah_struk(self, andika_heru_prasetyo_node):
+        if self.head is None:
+            self.head = andika_heru_prasetyo_node
+            self.tail = andika_heru_prasetyo_node
+        else:
+            andika_heru_prasetyo_node.prev = self.tail
+            self.tail.next = andika_heru_prasetyo_node
+            self.tail = andika_heru_prasetyo_node
+
+    def andika_heru_prasetyo_tampilkan_maju(self):
+        print("\n================ RIWAYAT STRUK (MAJU) ================")
+        bantu = self.head
+
+        if bantu is None:
+            print("Belum ada riwayat struk.")
+            return
+
+        while bantu is not None:
+            print("Struk #{} | {} | Rp{:,}".format(
+                bantu.nomor, bantu.pelanggan, bantu.total
+            ))
+            bantu = bantu.next
+
+    def andika_heru_prasetyo_tampilkan_mundur(self):
+        print("\n================ RIWAYAT STRUK (MUNDUR) ================")
+        bantu = self.tail
+
+        if bantu is None:
+            print("Belum ada riwayat struk.")
+            return
+
+        while bantu is not None:
+            print("Struk #{} | {} | Rp{:,}".format(
+                bantu.nomor, bantu.pelanggan, bantu.total
+            ))
+            bantu = bantu.prev
+
+
+# =========================
+# MODUL 4 - BUBBLE SORT DAN FILE I/O
+# Penanggung jawab: Nur Filani
+# =========================
+
+class NurFilaniSalesNode:
+    def __init__(self, nur_filani_nomor, nur_filani_pelanggan, nur_filani_total,
+                 nur_filani_porsi):
+        self.nomor = nur_filani_nomor
+        self.pelanggan = nur_filani_pelanggan
+        self.total = nur_filani_total
+        self.porsi = nur_filani_porsi
+        self.next = None
+
+
+class NurFilaniSalesList:
+    def __init__(self):
+        self.head = None
+        self.tail = None
+
+    def nur_filani_tambah_transaksi(self, nur_filani_nomor, nur_filani_pelanggan,
+                                    nur_filani_total, nur_filani_porsi):
+        node_baru = NurFilaniSalesNode(
+            nur_filani_nomor, nur_filani_pelanggan, nur_filani_total, nur_filani_porsi
+        )
+
+        if self.head is None:
+            self.head = node_baru
+            self.tail = node_baru
+        else:
+            self.tail.next = node_baru
+            self.tail = node_baru
+
+
+class NurFilaniBubbleSort:
+    def nur_filani_urut_menu_termurah(self, nur_filani_menu):
+        # Bubble Sort manual: harga terkecil ke terbesar.
+        if nur_filani_menu.head is None:
+            return
+
+        berubah = True
+        while berubah:
+            berubah = False
+            sekarang = nur_filani_menu.head
+
+            while sekarang is not None and sekarang.next is not None:
+                berikutnya = sekarang.next
+
+                if sekarang.harga > berikutnya.harga:
+                    # Tukar DATA antarnode, bukan memakai sorted().
+                    sementara = (
+                        sekarang.kode, sekarang.nama, sekarang.kategori,
+                        sekarang.harga, sekarang.stok
+                    )
+                    sekarang.kode = berikutnya.kode
+                    sekarang.nama = berikutnya.nama
+                    sekarang.kategori = berikutnya.kategori
+                    sekarang.harga = berikutnya.harga
+                    sekarang.stok = berikutnya.stok
+
+                    berikutnya.kode = sementara[0]
+                    berikutnya.nama = sementara[1]
+                    berikutnya.kategori = sementara[2]
+                    berikutnya.harga = sementara[3]
+                    berikutnya.stok = sementara[4]
+                    berubah = True
+
+                sekarang = sekarang.next
+
+    def nur_filani_urut_omzet_terbesar(self, nur_filani_transaksi):
+        # Bubble Sort manual: omzet terbesar ke terkecil.
+        if nur_filani_transaksi.head is None:
+            return
+
+        berubah = True
+        while berubah:
+            berubah = False
+            sekarang = nur_filani_transaksi.head
+
+            while sekarang is not None and sekarang.next is not None:
+                berikutnya = sekarang.next
+
+                if sekarang.total < berikutnya.total:
+                    sementara = (
+                        sekarang.nomor, sekarang.pelanggan,
+                        sekarang.total, sekarang.porsi
+                    )
+                    sekarang.nomor = berikutnya.nomor
+                    sekarang.pelanggan = berikutnya.pelanggan
+                    sekarang.total = berikutnya.total
+                    sekarang.porsi = berikutnya.porsi
+
+                    berikutnya.nomor = sementara[0]
+                    berikutnya.pelanggan = sementara[1]
+                    berikutnya.total = sementara[2]
+                    berikutnya.porsi = sementara[3]
+                    berubah = True
+
+                sekarang = sekarang.next
+
+    def nur_filani_tampilkan_laporan(self, nur_filani_transaksi):
+        print("\n========== LAPORAN OMZET TERBESAR ==========")
+        bantu = nur_filani_transaksi.head
+
+        if bantu is None:
+            print("Belum ada transaksi.")
+            return
+
+        peringkat = 1
+        while bantu is not None:
+            print("{}. Pesanan #{} | {} | {} porsi | Rp{:,}".format(
+                peringkat, bantu.nomor, bantu.pelanggan,
+                bantu.porsi, bantu.total
+            ))
+            peringkat += 1
+            bantu = bantu.next
+
+    def nur_filani_simpan_file(self, nur_filani_transaksi, nur_filani_total_omzet,
+                               nur_filani_jumlah_transaksi):
+        # File I/O menggunakan open bawaan Python, tanpa import.
+        file_laporan = open(
+            "laporan_warkop_walikota.txt", "w", encoding="utf-8"
+        )
+
+        file_laporan.write("==================================================\n")
+        file_laporan.write("         LAPORAN WARKOP WALIKOTA\n")
+        file_laporan.write("==================================================\n")
+        file_laporan.write("Jumlah transaksi : {}\n".format(
+            nur_filani_jumlah_transaksi
+        ))
+        file_laporan.write("Total omzet      : Rp{:,}\n".format(
+            nur_filani_total_omzet
+        ))
+        file_laporan.write("URUTAN OMZET TERBESAR\n")
+        file_laporan.write("--------------------------------------------------\n")
+
+        bantu = nur_filani_transaksi.head
+        peringkat = 1
+
+        while bantu is not None:
+            file_laporan.write(
+                "{}. Pesanan #{} | {} | {} porsi | Rp{:,}\n".format(
+                    peringkat, bantu.nomor, bantu.pelanggan,
+                    bantu.porsi, bantu.total
+                )
+            )
+            peringkat += 1
+            bantu = bantu.next
+
+        file_laporan.write("--------------------------------------------------\n")
+        file_laporan.write("Laporan dibuat melalui program Warkop Walikota.\n")
+        file_laporan.close()
+
+
 
 
 
