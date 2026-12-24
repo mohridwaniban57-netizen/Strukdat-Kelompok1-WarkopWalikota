@@ -598,6 +598,118 @@ class NurFilaniBubbleSort:
 
 
 
+def moh_ridwan_tambah_pesanan(self):
+        keranjang = NazilaFadliyahCart()
+ 
+        while True:
+            self.menu.moh_ridwan_tampilkan_menu()
+            print("Ketik 0 pada kode menu untuk selesai memilih.")
+            kode_input = input("Masukkan kode menu: ").strip()
+ 
+            if kode_input == "0":
+                break
+ 
+            if not kode_input.isdigit():
+                print("Kode harus berupa angka.")
+                continue
+ 
+            kode = int(kode_input)
+            menu_dipilih = self.menu.moh_ridwan_cari_menu(kode)
+ 
+            if menu_dipilih is None:
+                print("Menu tidak ditemukan atau stoknya habis.")
+                continue
+ 
+            jumlah_input = input("Jumlah porsi: ").strip()
+            if not jumlah_input.isdigit() or int(jumlah_input) <= 0:
+                print("Jumlah harus berupa angka lebih dari nol.")
+                continue
+ 
+            jumlah = int(jumlah_input)
+ 
+            if menu_dipilih.stok < jumlah:
+                print("Stok tidak cukup. Stok tersedia:", menu_dipilih.stok)
+                continue
+ 
+            # Simpan stok awal untuk berjaga-jaga jika proses gagal.
+            kode_menu = menu_dipilih.kode
+            nama_menu = menu_dipilih.nama
+            kategori_menu = menu_dipilih.kategori
+            harga_menu = menu_dipilih.harga
+ 
+            berhasil, pesan = self.menu.moh_ridwan_kurangi_stok(kode, jumlah)
+            if berhasil:
+                keranjang.nazila_fadliyah_tambah_item(
+                    menu_dipilih if menu_dipilih is not None else
+                    MohRidwanMenuNode(kode_menu, nama_menu, kategori_menu,
+                                   harga_menu, 0),
+                    jumlah, self.stack_undo
+                )
+                print(pesan)
+                if self.menu.moh_ridwan_cari_menu(kode) is None:
+                    print("Stok menu habis: node otomatis dihapus dari Linked List.")
+            else:
+                print(pesan)
+ 
+            keranjang.nazila_fadliyah_tampilkan_keranjang()
+ 
+            pilihan = input("Undo item terakhir? (y/t): ").strip().lower()
+            if pilihan == "y":
+                self.moh_ridwan_undo_item(keranjang)
+ 
+        if keranjang.head is None:
+            print("Tidak ada pesanan yang disimpan.")
+            return
+ 
+        keranjang.nazila_fadliyah_tampilkan_keranjang()
+        konfirmasi = input("Konfirmasi pembayaran? (y/t): ").strip().lower()
+ 
+        if konfirmasi != "y":
+            print("Pesanan dibatalkan. Mengembalikan stok...")
+            while not self.stack_undo.nazila_fadliyah_kosong():
+                aksi = self.stack_undo.nazila_fadliyah_pop()
+                self.menu.moh_ridwan_pulihkan_menu(
+                    aksi.kode, aksi.nama, aksi.kategori,
+                    aksi.harga, aksi.jumlah
+                )
+            keranjang.nazila_fadliyah_kosongkan()
+            return
+ 
+        pelanggan = input("Nama pelanggan: ").strip()
+        if pelanggan == "":
+            pelanggan = "Pelanggan Umum"
+ 
+        self.moh_ridwan_proses_checkout(keranjang, pelanggan)
+ 
+    def moh_ridwan_undo_item(self, keranjang):
+        aksi = self.stack_undo.nazila_fadliyah_pop()
+ 
+        if aksi is None:
+            print("Tidak ada item yang dapat di-Undo.")
+            return
+ 
+        item_dihapus = keranjang.nazila_fadliyah_hapus_item_terakhir()
+ 
+        if item_dihapus is not None:
+            self.menu.moh_ridwan_pulihkan_menu(
+                aksi.kode, aksi.nama, aksi.kategori,
+                aksi.harga, aksi.jumlah
+            )
+            print("Undo berhasil: {} x {} dikembalikan.".format(
+                aksi.nama, aksi.jumlah
+            ))
+ 
+    def moh_ridwan_buat_detail_struk(self, keranjang):
+        detail = ""
+        bantu = keranjang.head
+ 
+        while bantu is not None:
+            detail += "{} x {} = Rp{:,}; ".format(
+                bantu.nama, bantu.jumlah, bantu.subtotal
+            )
+            bantu = bantu.next
+ 
+        return detail
 
 
 
