@@ -780,6 +780,67 @@ class NurFilaniBubbleSort:
 
 
 
+def moh_ridwan_tutup_kasir(self):
+        print("\n========== TUTUP KASIR ==========")
+        print("Jumlah transaksi : {}".format(self.jumlah_transaksi))
+        print("Total omzet      : Rp{:,}".format(self.total_omzet))
+ 
+        # Bubble Sort menu termurah ke termahal.
+        self.sorting.nur_filani_urut_menu_termurah(self.menu)
+        print("\nKatalog setelah Bubble Sort (harga termurah):")
+        self.menu.moh_ridwan_tampilkan_menu()
+ 
+        # Bubble Sort transaksi omzet terbesar ke terkecil.
+        self.sorting.nur_filani_urut_omzet_terbesar(self.transaksi)
+        self.sorting.nur_filani_tampilkan_laporan(self.transaksi)
+ 
+        self.sorting.nur_filani_simpan_file(
+            self.transaksi, self.total_omzet, self.jumlah_transaksi
+        )
+ 
+    def moh_ridwan_menu_utama(self):
+        while True:
+            print("\n")
+            print("=" * 52)
+            print("             WARKOP WALIKOTA")
+            print("       SISTEM KASIR DAN ANTREAN DAPUR")
+            print("=" * 52)
+            print("1. Tampilkan katalog menu")
+            print("2. Buat pesanan / transaksi")
+            print("3. Lihat antrean dapur")
+            print("4. Proses pesanan dapur")
+            print("5. Lihat riwayat struk")
+            print("6. Tutup kasir dan buat laporan")
+            print("0. Keluar")
+            print("=" * 52)
+ 
+            pilihan = input("Pilih menu: ").strip()
+ 
+            if pilihan == "1":
+                self.menu.moh_ridwan_tampilkan_menu()
+            elif pilihan == "2":
+                self.moh_ridwan_tambah_pesanan()
+            elif pilihan == "3":
+                self.antrean.andika_heru_prasetyo_tampilkan_antrean()
+            elif pilihan == "4":
+                self.moh_ridwan_proses_antrean_dapur()
+            elif pilihan == "5":
+                self.moh_ridwan_tampilkan_riwayat()
+            elif pilihan == "6":
+                self.moh_ridwan_tutup_kasir()
+            elif pilihan == "0":
+                print("Terima kasih telah menggunakan Warkop Walikota.")
+                break
+            else:
+                print("Pilihan tidak tersedia. Silakan coba lagi.")
+ 
+ 
+# Menjalankan aplikasi.
+# Tidak memerlukan import atau fungsi main tambahan.
+aplikasi_warkop = MohRidwanWarkopApp()
+aplikasi_warkop.moh_ridwan_menu_utama()
+
+
 
 
 
