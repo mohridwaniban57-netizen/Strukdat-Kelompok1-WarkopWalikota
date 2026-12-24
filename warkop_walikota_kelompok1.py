@@ -565,507 +565,27 @@ class NurFilaniBubbleSort:
         file_laporan.write("--------------------------------------------------\n")
         file_laporan.write("Laporan dibuat melalui program Warkop Walikota.\n")
         file_laporan.close()
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-def moh_ridwan_tutup_kasir(self):
-        print("\n========== TUTUP KASIR ==========")
-        print("Jumlah transaksi : {}".format(self.jumlah_transaksi))
-        print("Total omzet      : Rp{:,}".format(self.total_omzet))
- 
-        # Bubble Sort menu termurah ke termahal.
-        self.sorting.nur_filani_urut_menu_termurah(self.menu)
-        print("\nKatalog setelah Bubble Sort (harga termurah):")
-        self.menu.moh_ridwan_tampilkan_menu()
- 
-        # Bubble Sort transaksi omzet terbesar ke terkecil.
-        self.sorting.nur_filani_urut_omzet_terbesar(self.transaksi)
-        self.sorting.nur_filani_tampilkan_laporan(self.transaksi)
- 
-        self.sorting.nur_filani_simpan_file(
-            self.transaksi, self.total_omzet, self.jumlah_transaksi
-        )
- 
-    def moh_ridwan_menu_utama(self):
-        while True:
-            print("\n")
-            print("=" * 52)
-            print("             WARKOP WALIKOTA")
-            print("       SISTEM KASIR DAN ANTREAN DAPUR")
-            print("=" * 52)
-            print("1. Tampilkan katalog menu")
-            print("2. Buat pesanan / transaksi")
-            print("3. Lihat antrean dapur")
-            print("4. Proses pesanan dapur")
-            print("5. Lihat riwayat struk")
-            print("6. Tutup kasir dan buat laporan")
-            print("0. Keluar")
-            print("=" * 52)
- 
-            pilihan = input("Pilih menu: ").strip()
- 
-            if pilihan == "1":
-                self.menu.moh_ridwan_tampilkan_menu()
-            elif pilihan == "2":
-                self.moh_ridwan_tambah_pesanan()
-            elif pilihan == "3":
-                self.antrean.andika_heru_prasetyo_tampilkan_antrean()
-            elif pilihan == "4":
-                self.moh_ridwan_proses_antrean_dapur()
-            elif pilihan == "5":
-                self.moh_ridwan_tampilkan_riwayat()
-            elif pilihan == "6":
-                self.moh_ridwan_tutup_kasir()
-            elif pilihan == "0":
-                print("Terima kasih telah menggunakan Warkop Walikota.")
-                break
-            else:
-                print("Pilihan tidak tersedia. Silakan coba lagi.")
- 
- 
-# Menjalankan aplikasi.
-# Tidak memerlukan import atau fungsi main tambahan.
-aplikasi_warkop = MohRidwanWarkopApp()
-aplikasi_warkop.moh_ridwan_menu_utama()
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+        print("\nLaporan berhasil disimpan ke laporan_warkop_walikota.txt")
 
 
 # =========================
-# PROGRAM UTAMA / KERANGKA AWAL
+# PROGRAM UTAMA / INTEGRASI
 # =========================
- 
+
 class MohRidwanWarkopApp:
     def __init__(self):
         self.menu = MohRidwanMenuLinkedList()
         self.stack_undo = NazilaFadliyahStack()
         self.antrean = AndikaHeruPrasetyoPriorityQueue()
         self.riwayat = AndikaHeruPrasetyoReceiptHistory()
+        self.transaksi = NurFilaniSalesList()
+        self.sorting = NurFilaniBubbleSort()
         self.nomor_pesanan = 1
+        self.total_omzet = 0
+        self.jumlah_transaksi = 0
+
         self.moh_ridwan_inisialisasi_menu()
- 
+
     def moh_ridwan_inisialisasi_menu(self):
         self.menu.moh_ridwan_tambah_menu(
             104, "Kopi Susu Gula Aren", "Minuman", 15000, 10
@@ -1124,7 +644,7 @@ class MohRidwanWarkopApp:
                 keranjang.nazila_fadliyah_tambah_item(
                     menu_dipilih if menu_dipilih is not None else
                     MohRidwanMenuNode(kode_menu, nama_menu, kategori_menu,
-                                      harga_menu, 0),
+                                   harga_menu, 0),
                     jumlah, self.stack_undo
                 )
                 print(pesan)
@@ -1210,14 +730,21 @@ class MohRidwanWarkopApp:
         )
         self.riwayat.andika_heru_prasetyo_tambah_struk(node_struk)
 
-        print("\n================ STRUK PEMBAYARAN ================")
+        self.transaksi.nur_filani_tambah_transaksi(
+            nomor, pelanggan, total, porsi
+        )
+
+        self.total_omzet += total
+        self.jumlah_transaksi += 1
+
+        print("\n=============== STRUK PEMBAYARAN ===============")
         print("Nomor pesanan :", nomor)
         print("Pelanggan     :", pelanggan)
         print("Detail        :", detail)
         print("Total porsi   :", porsi)
         print("Total bayar   : Rp{:,}".format(total))
         print("Status antrean:", "PRIORITAS" if prioritas else "NORMAL")
-        print("==================================================")
+        print("=================================================")
 
         if prioritas:
             print("Pesanan minimal 4 porsi: masuk antrean paling depan.")
@@ -1254,10 +781,29 @@ class MohRidwanWarkopApp:
             self.riwayat.andika_heru_prasetyo_tampilkan_mundur()
         else:
             print("Pilihan tidak valid.")
+
+    def moh_ridwan_tutup_kasir(self):
+        print("\n========== TUTUP KASIR ==========")
+        print("Jumlah transaksi : {}".format(self.jumlah_transaksi))
+        print("Total omzet      : Rp{:,}".format(self.total_omzet))
+ 
+        # Bubble Sort menu termurah ke termahal.
+        self.sorting.nur_filani_urut_menu_termurah(self.menu)
+        print("\nKatalog setelah Bubble Sort (harga termurah):")
+        self.menu.moh_ridwan_tampilkan_menu()
+ 
+        # Bubble Sort transaksi omzet terbesar ke terkecil.
+        self.sorting.nur_filani_urut_omzet_terbesar(self.transaksi)
+        self.sorting.nur_filani_tampilkan_laporan(self.transaksi)
+ 
+        self.sorting.nur_filani_simpan_file(
+            self.transaksi, self.total_omzet, self.jumlah_transaksi
+        )
  
     def moh_ridwan_menu_utama(self):
         while True:
-            print("\n" + "=" * 52)
+            print("\n")
+            print("=" * 52)
             print("             WARKOP WALIKOTA")
             print("       SISTEM KASIR DAN ANTREAN DAPUR")
             print("=" * 52)
@@ -1266,9 +812,12 @@ class MohRidwanWarkopApp:
             print("3. Lihat antrean dapur")
             print("4. Proses pesanan dapur")
             print("5. Lihat riwayat struk")
+            print("6. Tutup kasir dan buat laporan")
             print("0. Keluar")
             print("=" * 52)
+ 
             pilihan = input("Pilih menu: ").strip()
+ 
             if pilihan == "1":
                 self.menu.moh_ridwan_tampilkan_menu()
             elif pilihan == "2":
@@ -1279,12 +828,16 @@ class MohRidwanWarkopApp:
                 self.moh_ridwan_proses_antrean_dapur()
             elif pilihan == "5":
                 self.moh_ridwan_tampilkan_riwayat()
+            elif pilihan == "6":
+                self.moh_ridwan_tutup_kasir()
             elif pilihan == "0":
                 print("Terima kasih telah menggunakan Warkop Walikota.")
                 break
             else:
-                print("Pilihan tidak tersedia.")
+                print("Pilihan tidak tersedia. Silakan coba lagi.")
  
  
+# Menjalankan aplikasi.
+# Tidak memerlukan import atau fungsi main tambahan.
 aplikasi_warkop = MohRidwanWarkopApp()
 aplikasi_warkop.moh_ridwan_menu_utama()
