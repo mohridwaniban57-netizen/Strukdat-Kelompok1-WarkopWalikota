@@ -144,6 +144,35 @@ class MohRidwanMenuLinkedList:
         return jumlah
 
 
+# =========================
+# MODUL 3A - STACK UNDO ITEM
+# Penanggung jawab: Nazila Fadliyah
+# =========================
+ 
+class NazilaFadliyahCartNode:
+    def __init__(self, nazila_fadliyah_kode, nazila_fadliyah_nama, nazila_fadliyah_kategori,
+                 nazila_fadliyah_harga, nazila_fadliyah_jumlah):
+        self.kode = nazila_fadliyah_kode
+        self.nama = nazila_fadliyah_nama
+        self.kategori = nazila_fadliyah_kategori
+        self.harga = nazila_fadliyah_harga
+        self.jumlah = nazila_fadliyah_jumlah
+        self.subtotal = nazila_fadliyah_harga * nazila_fadliyah_jumlah
+        self.next = None
+ 
+ 
+class NazilaFadliyahUndoNode:
+    def __init__(self, nazila_fadliyah_kode, nazila_fadliyah_nama, nazila_fadliyah_kategori,
+                 nazila_fadliyah_harga, nazila_fadliyah_jumlah):
+        self.kode = nazila_fadliyah_kode
+        self.nama = nazila_fadliyah_nama
+        self.kategori = nazila_fadliyah_kategori
+        self.harga = nazila_fadliyah_harga
+        self.jumlah = nazila_fadliyah_jumlah
+        self.next = None
+
+
+
 
 
 
