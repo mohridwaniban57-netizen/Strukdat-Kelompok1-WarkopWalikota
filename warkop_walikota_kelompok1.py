@@ -172,6 +172,108 @@ class NazilaFadliyahUndoNode:
         self.next = None
 
 
+class NazilaFadliyahStack:
+    def __init__(self):
+        self.top = None
+ 
+    def nazila_fadliyah_push(self, nazila_fadliyah_node):
+        nazila_fadliyah_node.next = self.top
+        self.top = nazila_fadliyah_node
+ 
+    def nazila_fadliyah_pop(self):
+        if self.top is None:
+            return None
+ 
+        node_diambil = self.top
+        self.top = self.top.next
+        node_diambil.next = None
+        return node_diambil
+ 
+    def nazila_fadliyah_kosong(self):
+        return self.top is None
+ 
+    def nazila_fadliyah_bersihkan(self):
+        while self.top is not None:
+            self.nazila_fadliyah_pop()
+ 
+ 
+class NazilaFadliyahCart:
+    def __init__(self):
+        self.head = None
+        self.tail = None
+        self.total = 0
+        self.total_porsi = 0
+ 
+    def nazila_fadliyah_tambah_item(self, nazila_fadliyah_menu, nazila_fadliyah_jumlah, nazila_fadliyah_stack):
+        node_baru = NazilaFadliyahCartNode(
+            nazila_fadliyah_menu.kode, nazila_fadliyah_menu.nama, nazila_fadliyah_menu.kategori,
+            nazila_fadliyah_menu.harga, nazila_fadliyah_jumlah
+        )
+ 
+        if self.head is None:
+            self.head = node_baru
+            self.tail = node_baru
+        else:
+            self.tail.next = node_baru
+            self.tail = node_baru
+ 
+        self.total += node_baru.subtotal
+        self.total_porsi += nazila_fadliyah_jumlah
+ 
+        # Simpan salinan data item ke Stack agar dapat di-Undo.
+        aksi_undo = NazilaFadliyahUndoNode(
+            nazila_fadliyah_menu.kode, nazila_fadliyah_menu.nama, nazila_fadliyah_menu.kategori,
+            nazila_fadliyah_menu.harga, nazila_fadliyah_jumlah
+        )
+        nazila_fadliyah_stack.nazila_fadliyah_push(aksi_undo)
+ 
+    def nazila_fadliyah_hapus_item_terakhir(self):
+        if self.head is None:
+            return None
+ 
+        if self.head == self.tail:
+            node_hapus = self.head
+            self.head = None
+            self.tail = None
+        else:
+            bantu = self.head
+            while bantu.next != self.tail:
+                bantu = bantu.next
+            node_hapus = self.tail
+            bantu.next = None
+            self.tail = bantu
+ 
+        node_hapus.next = None
+        self.total -= node_hapus.subtotal
+        self.total_porsi -= node_hapus.jumlah
+        return node_hapus
+ 
+    def nazila_fadliyah_tampilkan_keranjang(self):
+        print("\n================ KERANJANG ================")
+        bantu = self.head
+ 
+        if bantu is None:
+            print("Belum ada item pesanan.")
+            return
+ 
+        while bantu is not None:
+            print("{} - {} x {} = Rp{:,}".format(
+                bantu.kode, bantu.nama, bantu.jumlah, bantu.subtotal
+            ))
+            bantu = bantu.next
+ 
+        print("-------------------------------------------")
+        print("Total porsi : {}".format(self.total_porsi))
+        print("Total bayar : Rp{:,}".format(self.total))
+ 
+    def nazila_fadliyah_kosongkan(self):
+        self.head = None
+        self.tail = None
+        self.total = 0
+        self.total_porsi = 0
+
+
+
 
 
 
